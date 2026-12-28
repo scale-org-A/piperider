@@ -1,0 +1,2051 @@
+{
+  "nodes": {
+    "model.infuse_finance.PRICE_PRESENT": {
+      "raw_sql": "{{ config(materialized='table') }}\n\nselect * from {{ source('PUBLIC', 'PRICE') }} where PRICE.DATE >= '2021-01-01'",
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "source.infuse_finance.PUBLIC.PRICE"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "table",
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC",
+      "fqn": [
+        "infuse_finance",
+        "PRICE_PRESENT"
+      ],
+      "unique_id": "model.infuse_finance.PRICE_PRESENT",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "PRICE_PRESENT.sql",
+      "original_file_path": "models/PRICE_PRESENT.sql",
+      "name": "PRICE_PRESENT",
+      "alias": "PRICE_PRESENT",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "aa8bb21ee2edb1ebfd2d605530c322ad1f96bc95d817ce0129b747818d58916d"
+      },
+      "tags": [
+        "piperider"
+      ],
+      "refs": [
+      ],
+      "sources": [
+        [
+          "PUBLIC",
+          "PRICE"
+        ]
+      ],
+      "description": "The price data to today",
+      "columns": {
+        "symbol": {
+          "name": "symbol",
+          "description": "The symbol name",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "MA60": {
+          "name": "MA60",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        }
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true
+      },
+      "patch_path": "infuse_finance://models/schema.yml",
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "materialized": "table"
+      },
+      "created_at": 1667959592.397158
+    },
+    "test.infuse_finance.action_split_greater_than_zero": {
+      "raw_sql": "select top 100 * from {{ source('PUBLIC', 'ACTION') }} where splits <= 0",
+      "resource_type": "test",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "source.infuse_finance.PUBLIC.ACTION"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": "dbt_test__audit",
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "test",
+        "severity": "ERROR",
+        "store_failures": null,
+        "where": null,
+        "limit": null,
+        "fail_calc": "count(*)",
+        "warn_if": "!= 0",
+        "error_if": "!= 0"
+      },
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC_dbt_test__audit",
+      "fqn": [
+        "infuse_finance",
+        "action_split_greater_than_zero"
+      ],
+      "unique_id": "test.infuse_finance.action_split_greater_than_zero",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "action_split_greater_than_zero.sql",
+      "original_file_path": "tests/action_split_greater_than_zero.sql",
+      "name": "action_split_greater_than_zero",
+      "alias": "action_split_greater_than_zero",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "7677c51dde396bf76a3b21a4cc97fb5c992925840fbf343040fc28f2bd56702e"
+      },
+      "tags": [
+      ],
+      "refs": [
+      ],
+      "sources": [
+        [
+          "PUBLIC",
+          "ACTION"
+        ]
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+      },
+      "created_at": 1667959592.386909
+    },
+    "test.infuse_finance.not_null_PRICE_PRESENT_symbol.4f1efc5b3e": {
+      "raw_sql": "{{ test_not_null(**_dbt_generic_test_kwargs) }}",
+      "test_metadata": {
+        "name": "not_null",
+        "kwargs": {
+          "column_name": "symbol",
+          "model": "{{ get_where_subquery(ref('PRICE_PRESENT')) }}"
+        },
+        "namespace": null
+      },
+      "resource_type": "test",
+      "depends_on": {
+        "macros": [
+          "macro.dbt.test_not_null"
+        ],
+        "nodes": [
+          "model.infuse_finance.PRICE_PRESENT"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": "dbt_test__audit",
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "test",
+        "severity": "ERROR",
+        "store_failures": null,
+        "where": null,
+        "limit": null,
+        "fail_calc": "count(*)",
+        "warn_if": "!= 0",
+        "error_if": "!= 0"
+      },
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC_dbt_test__audit",
+      "fqn": [
+        "infuse_finance",
+        "not_null_PRICE_PRESENT_symbol"
+      ],
+      "unique_id": "test.infuse_finance.not_null_PRICE_PRESENT_symbol.4f1efc5b3e",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "not_null_PRICE_PRESENT_symbol.sql",
+      "original_file_path": "models/schema.yml",
+      "name": "not_null_PRICE_PRESENT_symbol",
+      "alias": "not_null_PRICE_PRESENT_symbol",
+      "checksum": {
+        "name": "none",
+        "checksum": ""
+      },
+      "tags": [
+      ],
+      "refs": [
+        [
+          "PRICE_PRESENT"
+        ]
+      ],
+      "sources": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+      },
+      "created_at": 1667959592.399997,
+      "column_name": "symbol",
+      "file_key_name": "models.PRICE_PRESENT"
+    },
+    "test.infuse_finance.not_null_PRICE_PRESENT_MA60.d1e01fc80f": {
+      "raw_sql": "{{ test_not_null(**_dbt_generic_test_kwargs) }}",
+      "test_metadata": {
+        "name": "not_null",
+        "kwargs": {
+          "column_name": "MA60",
+          "model": "{{ get_where_subquery(ref('PRICE_PRESENT')) }}"
+        },
+        "namespace": null
+      },
+      "resource_type": "test",
+      "depends_on": {
+        "macros": [
+          "macro.dbt.test_not_null"
+        ],
+        "nodes": [
+          "model.infuse_finance.PRICE_PRESENT"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": "dbt_test__audit",
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "test",
+        "severity": "ERROR",
+        "store_failures": null,
+        "where": null,
+        "limit": null,
+        "fail_calc": "count(*)",
+        "warn_if": "!= 0",
+        "error_if": "!= 0"
+      },
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC_dbt_test__audit",
+      "fqn": [
+        "infuse_finance",
+        "not_null_PRICE_PRESENT_MA60"
+      ],
+      "unique_id": "test.infuse_finance.not_null_PRICE_PRESENT_MA60.d1e01fc80f",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "not_null_PRICE_PRESENT_MA60.sql",
+      "original_file_path": "models/schema.yml",
+      "name": "not_null_PRICE_PRESENT_MA60",
+      "alias": "not_null_PRICE_PRESENT_MA60",
+      "checksum": {
+        "name": "none",
+        "checksum": ""
+      },
+      "tags": [
+      ],
+      "refs": [
+        [
+          "PRICE_PRESENT"
+        ]
+      ],
+      "sources": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+      },
+      "created_at": 1667959592.4010549,
+      "column_name": "MA60",
+      "file_key_name": "models.PRICE_PRESENT"
+    },
+    "test.infuse_finance.source_not_null_PUBLIC_ACTION_splits.c4db714d12": {
+      "raw_sql": "{{ test_not_null(**_dbt_generic_test_kwargs) }}",
+      "test_metadata": {
+        "name": "not_null",
+        "kwargs": {
+          "column_name": "splits",
+          "model": "{{ get_where_subquery(source('PUBLIC', 'ACTION')) }}"
+        },
+        "namespace": null
+      },
+      "resource_type": "test",
+      "depends_on": {
+        "macros": [
+          "macro.dbt.test_not_null"
+        ],
+        "nodes": [
+          "source.infuse_finance.PUBLIC.ACTION"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": "dbt_test__audit",
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "test",
+        "severity": "ERROR",
+        "store_failures": null,
+        "where": null,
+        "limit": null,
+        "fail_calc": "count(*)",
+        "warn_if": "!= 0",
+        "error_if": "!= 0"
+      },
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC_dbt_test__audit",
+      "fqn": [
+        "infuse_finance",
+        "source_not_null_PUBLIC_ACTION_splits"
+      ],
+      "unique_id": "test.infuse_finance.source_not_null_PUBLIC_ACTION_splits.c4db714d12",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "source_not_null_PUBLIC_ACTION_splits.sql",
+      "original_file_path": "models/schema.yml",
+      "name": "source_not_null_PUBLIC_ACTION_splits",
+      "alias": "source_not_null_PUBLIC_ACTION_splits",
+      "checksum": {
+        "name": "none",
+        "checksum": ""
+      },
+      "tags": [
+      ],
+      "refs": [
+      ],
+      "sources": [
+        [
+          "PUBLIC",
+          "ACTION"
+        ]
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+      },
+      "created_at": 1667959592.40849,
+      "column_name": "splits",
+      "file_key_name": "sources.PUBLIC"
+    },
+    "model.infusetude.event_filtered": {
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "seed.infusetude.user_internal",
+          "seed.infusetude.user_block",
+          "seed.infusetude.project_block",
+          "model.infusetude.stg_event"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "table",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "event_filtered"
+      ],
+      "unique_id": "model.infusetude.event_filtered",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/event_filtered.sql",
+      "original_file_path": "models/amplitude/event_filtered.sql",
+      "name": "event_filtered",
+      "alias": "event_filtered",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "1a623e9dcd63e7baa060b10fc62ce172dfa1b1e4b8998e3523f3a20a385bed51"
+      },
+      "tags": [
+      ],
+      "refs": [
+        [
+          "user_internal"
+        ],
+        [
+          "user_block"
+        ],
+        [
+          "project_block"
+        ],
+        [
+          "stg_event"
+        ]
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "materialized": "table"
+      },
+      "created_at": 1675673693.987345
+    },
+    "model.infusetude.stg_event": {
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+          "macro.dbt.type_timestamp",
+          "macro.dbt_utils.surrogate_key",
+          "macro.dbt.type_string"
+        ],
+        "nodes": [
+          "source.infusetude.amplitude.event"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "view",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "stg_event"
+      ],
+      "unique_id": "model.infusetude.stg_event",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/stg_event.sql",
+      "original_file_path": "models/amplitude/stg_event.sql",
+      "name": "stg_event",
+      "alias": "stg_event",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "c80957327d661f617cc036623d9750f9e7d2b2dc1866b345203de0227116a557"
+      },
+      "tags": [
+        "test"
+      ],
+      "refs": [
+      ],
+      "sources": [
+        [
+          "amplitude",
+          "event"
+        ]
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+      },
+      "created_at": 1675673693.988978
+    },
+    "model.infusetude.session": {
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+          "macro.dbt.datediff",
+          "macro.dbt_utils.group_by",
+          "macro.dbt.date_trunc",
+          "macro.dbt.type_int"
+        ],
+        "nodes": [
+          "model.infusetude.event_filtered"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "table",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "session"
+      ],
+      "unique_id": "model.infusetude.session",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/session.sql",
+      "original_file_path": "models/amplitude/session.sql",
+      "name": "session",
+      "alias": "session",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "24fa63b8b70912cd8d602032f5db969bcb56bed137edd2f5df15d33718c3532e"
+      },
+      "tags": [
+        "test"
+      ],
+      "refs": [
+        [
+          "event_filtered"
+        ]
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+        "unique_session_id": {
+          "name": "unique_session_id",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "user_id": {
+          "name": "user_id",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "events_per_session": {
+          "name": "events_per_session",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "session_started_at": {
+          "name": "session_started_at",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "session_ended_at": {
+          "name": "session_ended_at",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "session_length": {
+          "name": "session_length",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "session_started_at_day": {
+          "name": "session_started_at_day",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "session_ended_at_day": {
+          "name": "session_ended_at_day",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "user_session_number": {
+          "name": "user_session_number",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "last_session_ended_at": {
+          "name": "last_session_ended_at",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "last_session_ended_at_day": {
+          "name": "last_session_ended_at_day",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "is_first_user_session": {
+          "name": "is_first_user_session",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "seconds_in_between_sessions": {
+          "name": "seconds_in_between_sessions",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "minutes_in_between_sessions": {
+          "name": "minutes_in_between_sessions",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "days_in_between_sessions": {
+          "name": "days_in_between_sessions",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        }
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": "infusetude://models/amplitude/amplitude.yml",
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "materialized": "table"
+      },
+      "created_at": 1675673694.15212
+    },
+    "model.infusetude.event_enhanced": {
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+          "macro.dbt.type_string",
+          "macro.dbt.date_trunc",
+          "macro.dbt_utils.surrogate_key"
+        ],
+        "nodes": [
+          "model.infusetude.event_filtered",
+          "model.infusetude.session"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "table",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "event_enhanced"
+      ],
+      "unique_id": "model.infusetude.event_enhanced",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/event_enhanced.sql",
+      "original_file_path": "models/amplitude/event_enhanced.sql",
+      "name": "event_enhanced",
+      "alias": "event_enhanced",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "e957a006faedbc849882269f8e2b710bdce787d42c0715d275db29bf226a3cbe"
+      },
+      "tags": [
+      ],
+      "refs": [
+        [
+          "event_filtered"
+        ],
+        [
+          "session"
+        ]
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "materialized": "table"
+      },
+      "created_at": 1675673694.0133948
+    },
+    "model.infusetude.user": {
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_filtered",
+          "model.infusetude.session"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+        ],
+        "meta": {
+        },
+        "materialized": "table",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "user"
+      ],
+      "unique_id": "model.infusetude.user",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/user.sql",
+      "original_file_path": "models/amplitude/user.sql",
+      "name": "user",
+      "alias": "user",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "e339e58d7db4997ff94b0cc72fe11846bac943e56b2d6807017cdf010391e4f7"
+      },
+      "tags": [
+      ],
+      "refs": [
+        [
+          "event_filtered"
+        ],
+        [
+          "session"
+        ]
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "user_created_at": {
+          "name": "user_created_at",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "first_session_at": {
+          "name": "first_session_at",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "last_session_at": {
+          "name": "last_session_at",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "total_events_per_user": {
+          "name": "total_events_per_user",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "total_sessions_per_user": {
+          "name": "total_sessions_per_user",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "average_session_length": {
+          "name": "average_session_length",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "average_seconds_in_between_sessions": {
+          "name": "average_seconds_in_between_sessions",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "average_minutes_in_between_sessions": {
+          "name": "average_minutes_in_between_sessions",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        },
+        "average_days_in_between_sessions": {
+          "name": "average_days_in_between_sessions",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        }
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": "infusetude://models/amplitude/amplitude.yml",
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "materialized": "table"
+      },
+      "created_at": 1675673694.153769
+    },
+    "seed.infusetude.project_block": {
+      "resource_type": "seed",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+          "piperider"
+        ],
+        "meta": {
+        },
+        "materialized": "seed",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "quote_columns": null,
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "project_block"
+      ],
+      "unique_id": "seed.infusetude.project_block",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "project_block.csv",
+      "original_file_path": "seeds/project_block.csv",
+      "name": "project_block",
+      "alias": "project_block",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "ff8dae7a315c7154528f1129c4464d4c0072f9e674f7f4a2749d6f9ddfc3a4e7"
+      },
+      "tags": [
+        "piperider"
+      ],
+      "refs": [
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "tags": "piperider"
+      },
+      "created_at": 1675673694.050499
+    },
+    "seed.infusetude.user_block": {
+      "resource_type": "seed",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+          "piperider"
+        ],
+        "meta": {
+        },
+        "materialized": "seed",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "quote_columns": null,
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "user_block"
+      ],
+      "unique_id": "seed.infusetude.user_block",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "user_block.csv",
+      "original_file_path": "seeds/user_block.csv",
+      "name": "user_block",
+      "alias": "user_block",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "85a98e49f536bddf71c410877cacf464371113d83d3a74b969e2c73e752d6ca8"
+      },
+      "tags": [
+        "piperider"
+      ],
+      "refs": [
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "tags": "piperider"
+      },
+      "created_at": 1675673694.0517938
+    },
+    "seed.infusetude.user_internal": {
+      "resource_type": "seed",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": null,
+        "database": null,
+        "tags": [
+          "piperider"
+        ],
+        "meta": {
+        },
+        "materialized": "seed",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "quote_columns": null,
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY",
+      "fqn": [
+        "infusetude",
+        "user_internal"
+      ],
+      "unique_id": "seed.infusetude.user_internal",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "user_internal.csv",
+      "original_file_path": "seeds/user_internal.csv",
+      "name": "user_internal",
+      "alias": "user_internal",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "ade4c686bb7d2b380eb2eb2bb2d8739634b238a02b08a382a575051fddb55358"
+      },
+      "tags": [
+        "piperider"
+      ],
+      "refs": [
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "tags": "piperider"
+      },
+      "created_at": 1675673694.053091
+    },
+    "model.infusetude.project": {
+      "resource_type": "model",
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_filtered"
+        ]
+      },
+      "config": {
+        "enabled": true,
+        "alias": null,
+        "schema": "cust",
+        "database": null,
+        "tags": [
+          "abc"
+        ],
+        "meta": {
+        },
+        "materialized": "table",
+        "incremental_strategy": null,
+        "persist_docs": {
+        },
+        "quoting": {
+        },
+        "column_types": {
+        },
+        "full_refresh": null,
+        "unique_key": null,
+        "on_schema_change": "ignore",
+        "grants": {
+        },
+        "packages": [
+        ],
+        "docs": {
+          "show": true,
+          "node_color": null
+        },
+        "post-hook": [
+        ],
+        "pre-hook": [
+        ]
+      },
+      "database": "AMPLITUDE",
+      "schema": "DBT_ANDY_cust",
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "project"
+      ],
+      "unique_id": "model.infusetude.project",
+      "raw_code": "",
+      "language": "sql",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/project.sql",
+      "original_file_path": "models/amplitude/project.sql",
+      "name": "project",
+      "alias": "project",
+      "checksum": {
+        "name": "sha256",
+        "checksum": "09b0f953f3dd9af5f081c7768ce878cf5c264942f740a67a720327bbbda2ed5b"
+      },
+      "tags": [
+        "abc"
+      ],
+      "refs": [
+        [
+          "event_filtered"
+        ]
+      ],
+      "sources": [
+      ],
+      "metrics": [
+      ],
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "docs": {
+        "show": true,
+        "node_color": null
+      },
+      "patch_path": null,
+      "compiled_path": null,
+      "build_path": null,
+      "deferred": false,
+      "unrendered_config": {
+        "materialized": "table",
+        "tags": "abc",
+        "schema": "cust"
+      },
+      "created_at": 1675840103.4016159
+    }
+  },
+  "sources": {
+    "source.infuse_finance.PUBLIC.PRICE": {
+      "fqn": [
+        "infuse_finance",
+        "PUBLIC",
+        "PRICE"
+      ],
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC",
+      "unique_id": "source.infuse_finance.PUBLIC.PRICE",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "models/schema.yml",
+      "original_file_path": "models/schema.yml",
+      "name": "PRICE",
+      "source_name": "PUBLIC",
+      "source_description": "",
+      "loader": "",
+      "identifier": "PRICE",
+      "resource_type": "source",
+      "quoting": {
+        "database": null,
+        "schema": null,
+        "identifier": null,
+        "column": null
+      },
+      "loaded_at_field": "date::timestamp",
+      "freshness": {
+        "warn_after": {
+          "count": 3,
+          "period": "day"
+        },
+        "error_after": {
+          "count": 7,
+          "period": "day"
+        },
+        "filter": null
+      },
+      "external": null,
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "source_meta": {
+      },
+      "tags": [
+      ],
+      "config": {
+        "enabled": true
+      },
+      "patch_path": null,
+      "unrendered_config": {
+      },
+      "relation_name": "INFUSE_FINANCE.PUBLIC.PRICE",
+      "created_at": 1668579120.975135
+    },
+    "source.infuse_finance.PUBLIC.ACTION": {
+      "fqn": [
+        "infuse_finance",
+        "PUBLIC",
+        "ACTION"
+      ],
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC",
+      "unique_id": "source.infuse_finance.PUBLIC.ACTION",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "models/schema.yml",
+      "original_file_path": "models/schema.yml",
+      "name": "ACTION",
+      "source_name": "PUBLIC",
+      "source_description": "",
+      "loader": "",
+      "identifier": "ACTION",
+      "resource_type": "source",
+      "quoting": {
+        "database": null,
+        "schema": null,
+        "identifier": null,
+        "column": null
+      },
+      "loaded_at_field": null,
+      "freshness": {
+        "warn_after": {
+          "count": null,
+          "period": null
+        },
+        "error_after": {
+          "count": null,
+          "period": null
+        },
+        "filter": null
+      },
+      "external": null,
+      "description": "",
+      "columns": {
+        "splits": {
+          "name": "splits",
+          "description": "",
+          "meta": {
+          },
+          "data_type": null,
+          "quote": null,
+          "tags": [
+          ]
+        }
+      },
+      "meta": {
+      },
+      "source_meta": {
+      },
+      "tags": [
+      ],
+      "config": {
+        "enabled": true
+      },
+      "patch_path": null,
+      "unrendered_config": {
+      },
+      "relation_name": "INFUSE_FINANCE.PUBLIC.ACTION",
+      "created_at": 1668579120.9774668
+    },
+    "source.infuse_finance.PUBLIC.SYMBOL": {
+      "fqn": [
+        "infuse_finance",
+        "PUBLIC",
+        "SYMBOL"
+      ],
+      "database": "INFUSE_FINANCE",
+      "schema": "PUBLIC",
+      "unique_id": "source.infuse_finance.PUBLIC.SYMBOL",
+      "package_name": "infuse_finance",
+      "root_path": "",
+      "path": "models/schema.yml",
+      "original_file_path": "models/schema.yml",
+      "name": "SYMBOL",
+      "source_name": "PUBLIC",
+      "source_description": "",
+      "loader": "",
+      "identifier": "SYMBOL",
+      "resource_type": "source",
+      "quoting": {
+        "database": null,
+        "schema": null,
+        "identifier": null,
+        "column": null
+      },
+      "loaded_at_field": null,
+      "freshness": {
+        "warn_after": {
+          "count": null,
+          "period": null
+        },
+        "error_after": {
+          "count": null,
+          "period": null
+        },
+        "filter": null
+      },
+      "external": null,
+      "description": "",
+      "columns": {
+      },
+      "meta": {
+      },
+      "source_meta": {
+      },
+      "tags": [
+      ],
+      "config": {
+        "enabled": true
+      },
+      "patch_path": null,
+      "unrendered_config": {
+      },
+      "relation_name": "INFUSE_FINANCE.PUBLIC.SYMBOL",
+      "created_at": 1668579120.97753
+    }
+  },
+  "metrics": {
+    "metric.infusetude.total_events": {
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "total_events"
+      ],
+      "unique_id": "metric.infusetude.total_events",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/metrics.yml",
+      "original_file_path": "models/amplitude/metrics.yml",
+      "name": "total_events",
+      "description": "",
+      "label": "Total Events",
+      "calculation_method": "count_distinct",
+      "timestamp": "event_time",
+      "expression": "unique_event_id",
+      "filters": [
+      ],
+      "time_grains": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ],
+      "dimensions": [],
+      "window": null,
+      "model": "ref('event_enhanced')",
+      "model_unique_id": null,
+      "resource_type": "metric",
+      "meta": {
+      },
+      "tags": [
+      ],
+      "config": {
+        "enabled": true
+      },
+      "unrendered_config": {
+      },
+      "sources": [
+      ],
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_enhanced"
+        ]
+      },
+      "refs": [
+        [
+          "event_enhanced"
+        ]
+      ],
+      "metrics": [
+      ],
+      "created_at": 1675673694.100235
+    },
+    "metric.infusetude.total_sessions": {
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "total_sessions"
+      ],
+      "unique_id": "metric.infusetude.total_sessions",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/metrics.yml",
+      "original_file_path": "models/amplitude/metrics.yml",
+      "name": "total_sessions",
+      "description": "",
+      "label": "Total Sessions",
+      "calculation_method": "count_distinct",
+      "timestamp": "event_time",
+      "expression": "unique_session_id",
+      "filters": [
+      ],
+      "time_grains": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ],
+      "dimensions": [
+      ],
+      "window": null,
+      "model": "ref('event_enhanced')",
+      "model_unique_id": null,
+      "resource_type": "metric",
+      "meta": {
+      },
+      "tags": [
+      ],
+      "config": {
+        "enabled": true
+      },
+      "unrendered_config": {
+      },
+      "sources": [
+      ],
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_enhanced"
+        ]
+      },
+      "refs": [
+        [
+          "event_enhanced"
+        ]
+      ],
+      "metrics": [
+      ],
+      "created_at": 1675673694.1070561
+    },
+    "metric.infusetude.total_users": {
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "total_users"
+      ],
+      "unique_id": "metric.infusetude.total_users",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/metrics.yml",
+      "original_file_path": "models/amplitude/metrics.yml",
+      "name": "total_users",
+      "description": "",
+      "label": "Total Users",
+      "calculation_method": "count_distinct",
+      "timestamp": "event_time",
+      "expression": "user_id",
+      "filters": [
+      ],
+      "time_grains": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ],
+      "dimensions": [
+      ],
+      "window": null,
+      "model": "ref('event_enhanced')",
+      "model_unique_id": null,
+      "resource_type": "metric",
+      "meta": {
+      },
+      "tags": [
+      ],
+      "config": {
+        "enabled": true
+      },
+      "unrendered_config": {
+      },
+      "sources": [
+      ],
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_enhanced"
+        ]
+      },
+      "refs": [
+        [
+          "event_enhanced"
+        ]
+      ],
+      "metrics": [
+      ],
+      "created_at": 1675673694.110406
+    },
+    "metric.infusetude.active_users": {
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "active_users"
+      ],
+      "unique_id": "metric.infusetude.active_users",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/metrics.yml",
+      "original_file_path": "models/amplitude/metrics.yml",
+      "name": "active_users",
+      "description": "",
+      "label": "Active Users",
+      "calculation_method": "count_distinct",
+      "timestamp": "event_time",
+      "expression": "user_id",
+      "filters": [
+      ],
+      "time_grains": [
+        "day",
+        "week"
+      ],
+      "dimensions": [
+      ],
+      "window": null,
+      "model": "ref('event_filtered')",
+      "model_unique_id": null,
+      "resource_type": "metric",
+      "meta": {
+      },
+      "tags": [
+        "piperider"
+      ],
+      "config": {
+        "enabled": true
+      },
+      "unrendered_config": {
+      },
+      "sources": [
+      ],
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_filtered"
+        ]
+      },
+      "refs": [
+        [
+          "event_filtered"
+        ]
+      ],
+      "metrics": [
+      ],
+      "created_at": 1675673694.115314
+    },
+    "metric.infusetude.active_projects": {
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "active_projects"
+      ],
+      "unique_id": "metric.infusetude.active_projects",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/metrics.yml",
+      "original_file_path": "models/amplitude/metrics.yml",
+      "name": "active_projects",
+      "description": "",
+      "label": "Active Projects",
+      "calculation_method": "count_distinct",
+      "timestamp": "event_time",
+      "expression": "project_id",
+      "filters": [
+      ],
+      "time_grains": [
+        "day",
+        "week"
+      ],
+      "dimensions": [
+      ],
+      "window": null,
+      "model": "ref('event_filtered')",
+      "model_unique_id": null,
+      "resource_type": "metric",
+      "meta": {
+      },
+      "tags": [
+        "piperider"
+      ],
+      "config": {
+        "enabled": true
+      },
+      "unrendered_config": {
+      },
+      "sources": [
+      ],
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "model.infusetude.event_filtered"
+        ]
+      },
+      "refs": [
+        [
+          "event_filtered"
+        ]
+      ],
+      "metrics": [
+      ],
+      "created_at": 1675673694.146018
+    },
+    "metric.infusetude.active_projects_per_user": {
+      "fqn": [
+        "infusetude",
+        "amplitude",
+        "active_projects_per_user"
+      ],
+      "unique_id": "metric.infusetude.active_projects_per_user",
+      "package_name": "infusetude",
+      "root_path": "",
+      "path": "amplitude/metrics.yml",
+      "original_file_path": "models/amplitude/metrics.yml",
+      "name": "active_projects_per_user",
+      "description": "The average project per user",
+      "label": "Average Project Per User",
+      "calculation_method": "derived",
+      "timestamp": "order_date",
+      "expression": "active_projects / active_users",
+      "filters": [
+      ],
+      "time_grains": [
+        "day",
+        "week"
+      ],
+      "dimensions": [
+      ],
+      "window": null,
+      "model": null,
+      "model_unique_id": null,
+      "resource_type": "metric",
+      "meta": {
+      },
+      "tags": [
+        "piperider",
+        "abc"
+      ],
+      "config": {
+        "enabled": true
+      },
+      "unrendered_config": {
+      },
+      "sources": [
+      ],
+      "depends_on": {
+        "macros": [
+        ],
+        "nodes": [
+          "metric.infusetude.active_projects",
+          "metric.infusetude.active_users"
+        ]
+      },
+      "refs": [
+      ],
+      "metrics": [
+        [
+          "active_projects"
+        ],
+        [
+          "active_users"
+        ]
+      ],
+      "created_at": 1675674694.48552
+    }
+  }
+}

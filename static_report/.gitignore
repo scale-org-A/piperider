@@ -1,0 +1,12 @@
+# generated report schemas
+*-report-schema.json
+node_modules/
+package-lock.json
+npm-debug.log*
+.pnp.*
+.yarn/*
+piperider-metadata.json
+!lib/
+!pnpm-lock.yaml
+run.json
+comparison_data.json
